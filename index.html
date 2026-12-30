@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>성경읽기 2027</title>
+<meta name="robots" content="noindex"><meta property="og:title" content="2027 성경읽기 · 3독"><meta property="og:description" content="이름과 비밀번호만 정하면 바로 시작해요. 날마다 어디까지 읽었는지 쌓여요.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+<style>
+:root{--bg:#f7f4ee;--ink:#262320;--sub:#7d766b;--navy:#1f3a5f;--gold:#d8ab55;--green:#2f7d6d;--red:#c8413b;--line:#e6dfd2}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);font-size:17px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;color:var(--ink)}
+button:hover{border-color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:21px}
+header .prog{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:15px}
+.pbar{width:180px;height:10px;background:#ffffff33;border-radius:9px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--gold)}
+.pace{max-width:1032px;margin:18px auto 0;padding:14px 20px;background:#fff;border:2px solid var(--gold);border-radius:16px;display:flex;gap:14px;align-items:center;line-height:1.7;width:calc(100% - 48px)}
+.pace .pi{font-size:30px}
+.pace b{color:var(--navy)}
+.pace .ok{color:var(--green);font-weight:800}
+.pace .late{color:var(--red);font-weight:800}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 24px 60px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.today .date{color:var(--sub);font-weight:700;display:flex;align-items:center;gap:8px}
+.today .date .nav{margin-left:auto;display:flex;gap:6px}
+.today .date .nav button{padding:4px 12px}
+.reading{font-size:34px;font-weight:900;color:var(--navy);margin:14px 0 6px;line-height:1.3}
+.rd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rd .tag{font-size:14px;background:var(--gold);color:#fff;border-radius:8px;padding:3px 8px;font-weight:800}
+.cells{display:grid;gap:8px;margin:6px 0 14px}
+.row{display:flex;gap:8px}
+.row .cell{flex:1}
+.sendc{flex:none;width:104px;border-radius:14px;border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:20px;padding:6px}
+.sendc small{font-size:13px;color:var(--sub)}
+.sendc.on{background:#fdf3d4;border-color:#e9cf86;color:#8a6510;font-weight:900}
+.sendc.on small{color:#8a6510}
+.cell{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:#fff}
+.cell .box{width:30px;height:30px;border-radius:8px;border:2px solid var(--navy);display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
+.cell .ct{font-size:26px;font-weight:900;color:var(--navy);flex:1}
+.cell small{color:var(--sub)}
+.cell .meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.tm{font-size:12px!important;color:var(--green)!important;white-space:nowrap}
+.sendc .tm{color:#8a6510!important;font-size:11px!important}
+.logbox{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.logbox h3{margin:0 0 8px;font-size:16px}.logbox h3 small{color:var(--sub);font-weight:400}
+.log{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto;font-size:14px}
+.log li{display:grid;grid-template-columns:150px 64px 1fr;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.lt{color:var(--sub)}.lr{color:var(--green);font-weight:700}.ls{color:#8a6510;font-weight:700}
+.cell .tag{font-size:13px;background:var(--gold);color:#fff;border-radius:8px;padding:3px 7px;font-weight:800}
+.cell.on{background:#e6f2ef;border-color:#bfdcd5}.cell.on .box{background:var(--green);border-color:var(--green)}.cell.on .ct{color:var(--green)}
+.day.part{background:#eef2f7;border-color:#cdd8e6}
+.rounds{display:grid;gap:6px;margin:4px 0 18px}
+.rp{display:grid;grid-template-columns:40px 1fr 60px;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.rp i{height:8px;background:#ece6da;border-radius:8px;overflow:hidden}.rp s{display:block;height:100%;background:var(--green)}
+.chap{color:var(--sub);margin-bottom:18px}
+.bigbtn{font-size:22px;font-weight:800;padding:14px 26px;border-radius:16px;background:var(--navy);color:#fff;border-color:var(--navy)}
+.bigbtn.done{background:var(--green);border-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{background:#eef2f7;color:var(--navy);border-radius:999px;padding:5px 12px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:22px}
+.stat{background:var(--bg);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:26px;color:var(--navy)}
+.stat.warn b{color:var(--red)}
+.stat small{color:var(--sub)}
+.cal .head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cal .head h2{margin:0;font-size:20px;flex:1;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.grid .dow{text-align:center;font-size:13px;color:var(--sub);padding:4px 0}
+.day{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:#fff;padding:4px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.day .n{font-weight:800}
+.day .ck{font-size:12px;line-height:1;letter-spacing:-2px}
+.day.done{background:#e6f2ef;border-color:#bfdcd5}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.bigbtn.send{background:#fff;color:var(--navy)}
+.bigbtn.send.done{background:var(--green);color:#fff}
+.day.half{background:#fdf3d4;border-color:#f0dc9c}
+.day.halfnow{background:#f1f7f5}
+.day.missed{background:#fbe9e7;border-color:#f0c7c2}
+.day.today{outline:3px solid var(--gold);outline-offset:-2px}
+.day.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.day:hover{border-color:var(--navy)}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:18px}
+.months button{padding:6px 0;font-size:14px}
+.months button i{display:block;height:4px;border-radius:3px;background:#e9e3d7;margin-top:4px;overflow:hidden}
+.months button i s{display:block;height:100%;background:var(--green)}
+.months button.on{border-color:var(--navy);font-weight:800}
+.legend{display:flex;gap:14px;color:var(--sub);font-size:14px;margin-top:12px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.note{color:var(--sub);font-size:15px;margin-top:14px}
+.toast{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(.6);background:#fff;border:3px solid var(--gold);border-radius:24px;padding:24px 40px;font-size:28px;font-weight:800;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+.syncbar{position:sticky;top:0;z-index:9;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:7px 16px;font-size:15px;font-weight:700;text-align:center;background:#eee8db;color:#5e574c}
+.syncbar[data-s=on]{background:#dff0eb;color:#1f5f51}
+.syncbar[data-s=off]{background:#c8413b;color:#fff;font-size:17px;padding:12px 16px}
+.syncbar button{padding:4px 14px;font-size:14px;font-weight:700}
+.seeds{max-width:1032px;margin:0 auto 110px;width:calc(100% - 48px)}
+.dlog{max-width:1032px;margin:0 auto 22px;width:calc(100% - 48px)}
+.dlog h2{margin:0;font-size:21px;color:var(--navy)}
+.dlog .sum{margin:6px 0 14px;color:var(--sub);line-height:1.6}.dlog .sum b{color:var(--navy)}
+.dlog ol{list-style:none;margin:0;padding:0;max-height:520px;overflow:auto}
+.dlog li{display:grid;grid-template-columns:118px 84px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.dlog .dd{font-weight:800}.dlog .dc{font-size:22px;font-weight:900;color:var(--green)}
+.dlog .dr div{font-weight:700;line-height:1.6;overflow-wrap:anywhere}.dlog .dr small{color:var(--sub);font-weight:400}
+@media(max-width:600px){.dlog{width:calc(100% - 24px)}.dlog li{grid-template-columns:1fr auto;gap:2px 12px}.dlog .dr{grid-column:1/-1}}
+.seeds .sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.seeds h2{margin:0;font-size:21px;color:var(--navy);flex:1}
+.seeds a{color:var(--navy);font-weight:700;font-size:15px}
+.tps{display:flex;flex-wrap:wrap;gap:7px}
+.tps button{padding:6px 13px;border-radius:999px;font-size:15px;min-height:38px}
+.tps button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:800}
+.nwarn{background:#fdf3d4;border:1px solid #e9cf86;color:#6e500b;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nwarn span{flex:1;min-width:200px}
+.seed{border-top:1px solid var(--line);padding:16px 0}
+.seed:first-child{margin-top:8px}
+.seed .sp{font-size:20px;font-weight:900;color:var(--navy)}
+.seed .st{display:inline-block;font-size:14px;background:#eef2f7;color:var(--navy);border-radius:999px;padding:3px 10px;margin:6px 6px 0 0}
+.seed p{margin:8px 0;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.seed .sf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+.seed .sf button{font-size:14px;padding:5px 12px;min-height:36px}
+.seed .sf i{font-style:normal;margin-right:auto}
+.seed .used{background:#e6f2ef;border-color:#bfdcd5;color:#1f5f51;font-weight:800}
+.fab{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:8;background:var(--gold);border-color:var(--gold);color:#262320;font-size:20px;font-weight:900;padding:14px 22px;border-radius:999px;box-shadow:0 6px 20px #0003}
+.sd{border:0;border-radius:20px;padding:22px 24px;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink);background:#fff}
+.sd::backdrop{background:#0007}
+.sd h2{margin:0 0 4px;font-size:22px;color:var(--navy)}
+.sd label{display:block;font-weight:800;margin:16px 0 6px}
+.sd label small{font-weight:400;color:var(--sub)}
+.sd input,.sd textarea{width:100%;font:inherit;color:inherit;padding:11px 13px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.sd input:focus,.sd textarea:focus{outline:0;border-color:var(--navy)}
+.sd textarea{min-height:110px;resize:vertical}
+.sd .tps{margin-bottom:8px}
+.sd .sb{display:flex;gap:10px;margin-top:18px}
+.sd .sb button{flex:1;font-size:18px;padding:13px}
+.sd .sb .go{flex:2;background:var(--navy);color:#fff;border-color:var(--navy);font-weight:800}
+.sd .er{color:var(--red);font-weight:700;margin:10px 0 0}
+.row .cell{min-width:0}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+header{padding:12px 16px}header .prog{margin-left:0;flex-wrap:wrap}
+.wrap{padding:16px 12px 40px;gap:16px}.pace,.seeds{width:calc(100% - 24px)}.card{padding:18px 16px}
+.today .date{flex-wrap:wrap}
+.cell{flex-wrap:wrap;gap:8px;padding:10px 12px}.cell .ct{font-size:20px;min-width:0;flex:1 1 60px}
+.cell .meta{flex:1 0 100%;flex-direction:row;justify-content:space-between}.sendc{width:80px}
+.bigbtn{font-size:18px;padding:13px 16px;width:100%}
+.log li{grid-template-columns:1fr auto}.log li span:last-child{grid-column:1/-1}
+.toast{width:max-content;max-width:calc(100vw - 40px);font-size:22px;padding:18px 26px;text-align:center}
+.fab{right:14px;font-size:18px;padding:12px 18px}
+}
+.me{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:700}.me button{padding:5px 12px;font-size:14px}
+.lgn{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}.lgn[hidden]{display:none}
+.lgn form{background:#fff;border:1px solid var(--line);border-top:8px solid var(--navy);border-radius:22px;padding:30px 28px;width:min(440px,100%)}
+.lgn h1{margin:0;font-size:28px;color:var(--navy)}.lgn p{margin:8px 0 0;color:var(--sub);line-height:1.6}
+.lgn label{display:block;font-weight:800;margin:18px 0 6px}.lgn input{width:100%;font:inherit;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+.lgn input:focus{outline:0;border-color:var(--navy)}.lgn .go{width:100%;margin-top:20px;padding:15px;font-size:19px;font-weight:800;background:var(--navy);color:#fff;border-color:var(--navy);border-radius:14px}
+.lgn .new{width:100%;margin-top:10px;padding:12px;font-weight:700;color:var(--navy)}.lgn .er{color:var(--red);font-weight:700;min-height:1.6em}
+</style>
+</head>
+<body>
+<div class="lgn" id="lgn" hidden><form id="lf"><h1>📖 2027 성경읽기</h1><p id="lp"></p>
+<label for="ln">이름</label><input id="ln" maxlength="12" autocomplete="username"><label for="lw" id="lwl">비밀번호</label><input id="lw" type="password" maxlength="30" autocapitalize="none" autocomplete="current-password">
+<p class="er" id="le" role="status"></p><button class="go" id="lb">들어가기</button><button type="button" class="new" id="lt"></button></form></div>
+<div class="syncbar" id="sv" data-s="load" role="status"><span id="svt">기록을 불러오는 중이에요…</span></div>
+<header>
+  <h1>📖 2027 성경읽기 · 3독</h1>
+  <div class="me"><span id="mn"></span><button id="lk">링크 보내기</button><button id="by">나가기</button></div>
+  <div class="prog"><span id="progTxt"></span><div class="pbar"><i id="progBar"></i></div></div>
+</header>
+<div class="pace" id="pace"></div>
+<div class="wrap">
+  <section class="card today" id="today"></section>
+  <section class="card cal" id="cal"></section>
+</div>
+<section class="card dlog" id="dlog" aria-label="날마다 읽은 기록"></section>
+<section class="card seeds" id="seeds" aria-label="설교감 모음"></section>
+<button class="fab" id="fab">✍️ 설교감</button>
+<dialog class="sd" id="sd" aria-labelledby="sdh"><form method="dialog" id="sform">
+  <h2 id="sdh">✍️ 설교감 적기</h2>
+  <label for="s_r">본문 <small>예: 창세기 12:1-4</small></label>
+  <div class="tps" id="s_bk"></div>
+  <input id="s_r" autocomplete="off">
+  <label>주제 <small>여러 개 골라도 됩니다</small></label>
+  <div class="tps" id="s_tp"></div>
+  <input id="s_x" autocomplete="off" placeholder="목록에 없는 주제는 여기에 쓰세요" aria-label="직접 쓰는 주제">
+  <label for="s_n">떠오른 생각</label>
+  <textarea id="s_n" placeholder="이 말씀으로 무엇을 전하고 싶으세요?"></textarea>
+  <p class="er" id="s_e" hidden>본문이나 생각 가운데 하나는 적어 주세요.</p>
+  <div class="sb"><button type="button" id="s_c">닫기</button><button type="button" class="go" id="s_go">저장</button></div>
+</form></dialog>
+<div class="toast" id="toast"></div>
+<script>
+/* 2027 성경읽기표 (2027_성경읽기표.txt에서 가져옴): PLAN[월-1][일-1] */
+const PLAN=[["창세기 1~4", "창세기 5~9", "창세기 10~14", "창세기 15~18", "창세기 19~21", "창세기 22~24", "창세기 25~26", "창세기 27~29", "창세기 30~31", "창세기 32~34", "창세기 35~37", "창세기 38~40", "창세기 41~42", "창세기 43~45", "창세기 46~47", "창세기 48~50", "출애굽기 1~3", "출애굽기 4~6", "출애굽기 7~9", "출애굽기 10~12", "출애굽기 13~15", "출애굽기 16~18", "출애굽기 19~21", "출애굽기 22~24", "출애굽기 25~27", "출애굽기 28~29", "출애굽기 30~32", "출애굽기 33~35", "출애굽기 36~38", "출애굽기 39~40", "레위기 1~4"], ["레위기 5~7", "레위기 8~10", "레위기 11~13", "레위기 14~15", "레위기 16~18", "레위기 19~21", "레위기 22~23", "레위기 24~25", "레위기 26~27", "민수기 1~3", "민수기 4~6", "민수기 7", "민수기 8~10", "민수기 11~13", "민수기 14~15", "민수기 16~18", "민수기 19~21", "민수기 22~24", "민수기 25~27", "민수기 28~30", "민수기 31~32", "민수기 33~36", "신명기 1~2", "신명기 3~4", "신명기 5~8", "신명기 9~11", "신명기 12~15", "신명기 16~19"], ["신명기 20~23", "신명기 24~27", "신명기 28~29", "신명기 30~31", "신명기 32~34", "여호수아 1~4", "여호수아 5~7", "여호수아 8~9", "여호수아 10~12", "여호수아 13~15", "여호수아 16~19", "여호수아 20~22", "여호수아 23~24", "사사기 1~3", "사사기 4~6", "사사기 7~8", "사사기 9~10", "사사기 11~13", "사사기 14~16", "사사기 17~19", "사사기 20~21", "룻기 1~4", "사무엘상 1~3", "사무엘상 4~7", "사무엘상 8~10", "사무엘상 11~13", "사무엘상 14~15", "사무엘상 16~17", "사무엘상 18~20", "사무엘상 21~23", "사무엘상 24~25"], ["사무엘상 26~28", "사무엘상 29~31", "사무엘하 1~3", "사무엘하 4~6", "사무엘하 7~10", "사무엘하 11~12", "사무엘하 13~14", "사무엘하 15~16", "사무엘하 17~18", "사무엘하 19~20", "사무엘하 21~22", "사무엘하 23~24", "열왕기상 1~2", "열왕기상 3~5", "열왕기상 6~7", "열왕기상 8~9", "열왕기상 10~11", "열왕기상 12~13", "열왕기상 14~15", "열왕기상 16~17", "열왕기상 18~19", "열왕기상 20~21", "열왕기상 22", "열왕기하 1~3", "열왕기하 4~5", "열왕기하 6~8", "열왕기하 9~10", "열왕기하 11~13", "열왕기하 14~16", "열왕기하 17~18"], ["열왕기하 19~21", "열왕기하 22~23", "열왕기하 24~25", "역대상 1~2", "역대상 3~5", "역대상 6~7", "역대상 8~10", "역대상 11~14", "역대상 15~17", "역대상 18~21", "역대상 22~25", "역대상 26~28", "역대상 29", "역대하 1~4", "역대하 5~7", "역대하 8~11", "역대하 12~16", "역대하 17~19", "역대하 20~22", "역대하 23~25", "역대하 26~28", "역대하 29~31", "역대하 32~33", "역대하 34~35", "역대하 36", "에스라 1~4", "에스라 5~7", "에스라 8~10", "느헤미야 1~4", "느헤미야 5~7", "느헤미야 8~10"], ["느헤미야 11~12", "느헤미야 13", "에스더 1~5", "에스더 6~10", "욥기 1~5", "욥기 6~10", "욥기 11~15", "욥기 16~21", "욥기 22~28", "욥기 29~32", "욥기 33~36", "욥기 37~39", "욥기 40~42", "시편 1~10", "시편 11~18", "시편 19~27", "시편 28~34", "시편 35~40", "시편 41~48", "시편 49~56", "시편 57~65", "시편 66~69", "시편 70~76", "시편 77~81", "시편 82~88", "시편 89~95", "시편 96~103", "시편 104~106", "시편 107~110", "시편 111~118"], ["시편 119", "시편 120~135", "시편 136~142", "시편 143~150", "잠언 1~5", "잠언 6~10", "잠언 11~14", "잠언 15~19", "잠언 20~23", "잠언 24~28", "잠언 29~31", "전도서 1~5", "전도서 6~8", "전도서 9~12", "아가 1~4", "아가 5~8", "이사야 1~4", "이사야 5~8", "이사야 9~13", "이사야 14~17", "이사야 18~23", "이사야 24~27", "이사야 28~30", "이사야 31~35", "이사야 36~39", "이사야 40~42", "이사야 43~44", "이사야 45~48", "이사야 49~52", "이사야 53~57", "이사야 58~62"], ["이사야 63~65", "이사야 66", "예레미야 1~3", "예레미야 4~6", "예레미야 7~9", "예레미야 10~12", "예레미야 13~15", "예레미야 16~19", "예레미야 20~22", "예레미야 23~24", "예레미야 25~27", "예레미야 28~30", "예레미야 31~32", "예레미야 33~35", "예레미야 36~38", "예레미야 39~42", "예레미야 43~46", "예레미야 47~49", "예레미야 50", "예레미야 51", "예레미야 52", "예레미야애가 1~2", "예레미야애가 3~5", "에스겔 1~5", "에스겔 6~10", "에스겔 11~13", "에스겔 14~16", "에스겔 17~19", "에스겔 20~21", "에스겔 22~24", "에스겔 25~27"], ["에스겔 28~31", "에스겔 32~33", "에스겔 34~36", "에스겔 37~39", "에스겔 40~42", "에스겔 43~45", "에스겔 46~48", "다니엘 1~2", "다니엘 3~4", "다니엘 5~7", "다니엘 8~10", "다니엘 11~12", "호세아 1~5", "호세아 6~9", "호세아 10~14", "요엘 1~3", "아모스 1~5", "아모스 6~9", "오바댜 1", "요나 1~4", "미가 1~4", "미가 5~7", "나훔 1~3", "하박국 1~3", "스바냐 1~3", "학개 1~2", "스가랴 1~5", "스가랴 6~10", "스가랴 11~14", "말라기 1~4"], ["마태복음 1~4", "마태복음 5~7", "마태복음 8~9", "마태복음 10~11", "마태복음 12~13", "마태복음 14~16", "마태복음 17~19", "마태복음 20~21", "마태복음 22~23", "마태복음 24~25", "마태복음 26", "마태복음 27~28", "마가복음 1~3", "마가복음 4~5", "마가복음 6~7", "마가복음 8~9", "마가복음 10~11", "마가복음 12~13", "마가복음 14", "마가복음 15~16", "누가복음 1~2", "누가복음 3~4", "누가복음 5~6", "누가복음 7~8", "누가복음 9~10", "누가복음 11~12", "누가복음 13~15", "누가복음 16~18", "누가복음 19~20", "누가복음 21~22", "누가복음 23~24"], ["요한복음 1~3", "요한복음 4~5", "요한복음 6", "요한복음 7~8", "요한복음 9~10", "요한복음 11~12", "요한복음 13~15", "요한복음 16~17", "요한복음 18~19", "요한복음 20~21", "사도행전 1~3", "사도행전 4~6", "사도행전 7~8", "사도행전 9~10", "사도행전 11~13", "사도행전 14~16", "사도행전 17~19", "사도행전 20~22", "사도행전 23~25", "사도행전 26~27", "사도행전 28", "로마서 1~3", "로마서 4~7", "로마서 8~10", "로마서 11~14", "로마서 15~16", "고린도전서 1~5", "고린도전서 6~9", "고린도전서 10~13", "고린도전서 14~16"], ["고린도후서 1~5", "고린도후서 6~10", "고린도후서 11~13", "갈라디아서 1~3", "갈라디아서 4~6", "에베소서 1~4", "에베소서 5~6", "빌립보서 1~4", "골로새서 1~4", "데살로니가전서 1~5", "데살로니가후서 1~3", "디모데전서 1~6", "디모데후서 1~4", "디도서 1~3", "빌레몬서 1", "히브리서 1~5", "히브리서 6~9", "히브리서 10~11", "히브리서 12~13", "야고보서 1~5", "베드로전서 1~5", "베드로후서 1~3", "요한1서 1~5", "요한2서 1", "요한3서 1", "유다서 1", "요한계시록 1~4", "요한계시록 5~10", "요한계시록 11~15", "요한계시록 16~19", "요한계시록 20~22"]];
+const FLAT=PLAN.flat();          // 1독 = 365칸
+const PER=3;                     // 3독: 하루 3칸
+const KEY="bible-reading-2027";
+const YEAR=2027;
+/* 기록 저장: 구글 시트. 이 기기에는 빨리 띄우는 사본과, 아직 못 보낸 변경(-pend)만 잠시 둬요. 달라진 것만 보내서 다른 기기의 체크를 덮어쓰지 않아요. */
+const makeSync=({key,groups,ls,use,wait,onData,onStatus})=>{
+ const get=(k,d)=>{try{return JSON.parse(ls.getItem(k))??d}catch(e){return d}};
+ const put=(k,v)=>{try{ls.setItem(k,JSON.stringify(v))}catch(e){}};
+ const blank=o=>Object.fromEntries(groups.map(g=>[g,{...(o&&o[g])}]));
+ const clean=o=>Object.fromEntries(groups.map(g=>[g,Object.fromEntries(Object.entries(o[g]).filter(([,v])=>v))]));
+ let pend=blank(get(key+"-pend",null)),cur=clean(blank(get(key+"-copy",null))),base=null,ref=null,busy=false,off=null,again=0,starting=false;
+ const left=()=>groups.some(g=>Object.keys(pend[g]).length);
+ const merged=()=>clean(Object.fromEntries(groups.map(g=>[g,{...base[g],...pend[g]}])));
+ const flush=async()=>{
+  if(busy||!ref||!base)return;
+  busy=true;let tries=0;
+  if(left())onStatus("saving");
+  while(left()){
+   const sent=blank(pend);
+   try{
+    if(base.exists)await ref.update(sent);else await ref.set(sent);
+    base={exists:true,...Object.fromEntries(groups.map(g=>[g,{...base[g],...sent[g]}]))};
+    for(const g of groups)for(const t in sent[g])if(pend[g][t]===sent[g][t])delete pend[g][t];
+    put(key+"-pend",pend);tries=0;
+   }catch(e){if(++tries>2)break;await wait(600*tries)}
+  }
+  busy=false;onStatus(left()?"off":"on");
+  if(left()){clearTimeout(again);again=setTimeout(flush,8000)} // 못 올린 기록은 될 때까지 다시 올려요
+ };
+ return{
+  first:()=>cur,
+  save(next){
+   next=clean(blank(next));let n=0;
+   for(const g of groups)for(const t of new Set([...Object.keys(cur[g]),...Object.keys(next[g])]))
+    if(cur[g][t]!==next[g][t]){pend[g][t]=next[g][t]||false;n++}
+   if(!n)return;
+   cur=next;put(key+"-pend",pend);put(key+"-copy",cur);
+   if(ref&&base)flush();else onStatus("off");
+  },
+  retry(){if(!ref)this.start();else if(left())flush()},
+  async start(){
+   if(starting)return;
+   starting=true;clearTimeout(again);if(off){off();off=null}
+   if(!again)onStatus("load");
+   const slow=setTimeout(()=>onStatus("off"),10000);
+   const fail=()=>{clearTimeout(slow);ref=null;starting=false;onStatus("off");clearTimeout(again);again=setTimeout(()=>this.start(),15000)}; // 끊기면 15초마다 다시 이어요
+   try{
+    const[db,user]=await Promise.all([use("db"),use("user")]);
+    const id=db&&user?await user.id():null;
+    if(!id)return fail();
+    ref=db.doc("data/users/"+id+"/marks");
+    off=ref.onSnapshot(s=>{
+     if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;
+     clearTimeout(slow);
+     base={exists:s.exists,...blank(s.data())};
+     const m=merged(),same=groups.every(g=>{const a=Object.keys(m[g]),b=Object.keys(cur[g]);return a.length===b.length&&a.every(t=>m[g][t]===cur[g][t])});
+     if(!same){cur=m;put(key+"-copy",cur);onData(cur)}
+     if(left())flush();else if(!busy)onStatus("on");
+    },fail);
+    starting=false;
+   }catch(e){fail()}
+  }
+ };
+};
+
+const SV={load:"기록을 불러오는 중이에요…",saving:"저장하는 중이에요… 잠깐만 기다려 주세요",on:"✓ 저장됐어요 · 이제 꺼도 됩니다",off:"⚠️ 아직 저장되지 않았어요. 인터넷이 되는지 확인해 주세요. 연결되면 저절로 저장돼요"};
+/* 읽기 체크(m)와 설교감(n) 가운데 덜 된 쪽을 보여 줘요 */
+const ST={m:"load",n:"load"};
+const paint=()=>{const s=["off","saving","load","on"].find(x=>ST.m===x||ST.n===x);document.getElementById("sv").dataset.s=s;document.getElementById("svt").textContent=SV[s]};
+const onStatus=s=>{ST.m=s;paint()};
+const API="https://script.google.com/macros/s/AKfycbzUQt7A777FBQpd0RIH8ITLhroafKRO_j1MXahdf4YXNCtQOA6XXqxZWdffRAunMJWF/exec";
+let ME=null;try{ME=JSON.parse(localStorage.getItem("bible-me"))}catch(e){}
+const call=async b=>{const r=await fetch(API,{method:"POST",body:JSON.stringify({...b,...(ME?{id:ME.id,tk:ME.tk}:{})}),signal:AbortSignal.timeout?.(40000)}),o=await r.json();if(!o.ok){if(o.e==="tk")leave();throw Error(o.e)}return o};
+const leave=()=>{try{localStorage.removeItem("bible-me")}catch(e){}location.reload()};
+/* 구글 시트에 있는 내 기록을 읽어 오고(1분마다), 바뀐 것만 보낸다 */
+const subs=new Set();let snap=null,puts=0;
+const load=async()=>{const n=puts,o=await call({a:"get"});if(n===puts)snap=o;return n===puts};
+const tell=()=>subs.forEach(f=>f());
+const refresh=()=>load().then(ok=>ok&&tell(),e=>console.log("get",e.message));
+const send=async b=>{puts++;try{await call(b)}finally{puts++}};
+const sub=(view,cb,err)=>{const f=()=>cb(view());subs.add(f);(snap?Promise.resolve():(sub.p=sub.p||load().finally(()=>sub.p=null))).then(()=>snap?f():err(),err);return()=>subs.delete(f)};
+const DB={
+ doc:p=>/\/marks$/.test(p)?{set:v=>send({a:"marks",p:v.p,s:v.s}),update:v=>send({a:"marks",p:v.p,s:v.s}),onSnapshot:(cb,er)=>sub(()=>({metadata:{},exists:true,data:()=>({p:snap.p,s:snap.s})}),cb,er)}
+  :{set:v=>send({a:"note",nid:p.split("/").pop(),v})},
+ collection:()=>({onSnapshot:(cb,er)=>sub(()=>({metadata:{},docs:Object.entries(snap.notes).map(([id,v])=>({id,data:()=>v}))}),cb,er)})};
+const use=async n=>n==="db"?DB:n==="user"?{id:async()=>ME&&ME.id}:null;
+setInterval(()=>{if(ME&&!document.hidden)refresh()},60000);
+const store={getItem:k=>localStorage.getItem((ME?ME.id:"")+":"+k),setItem:(k,v)=>localStorage.setItem((ME?ME.id:"")+":"+k,v)};
+/* 화면은 done[날짜]={p:[읽음 시각 세 칸],s:[발송 시각 세 칸]}을 쓰고, 계정에는 {p:{"2027-01-01_0":시각},s:{…}}로 저장 */
+const toDone=m=>{const o={};for(const f of ["p","s"])for(const t in m[f]){const i=t.lastIndexOf("_"),k=t.slice(0,i);((o[k]=o[k]||{})[f]=o[k][f]||[0,0,0])[+t.slice(i+1)]=m[f][t]}return o};
+const toMarks=d=>{const o={p:{},s:{}};for(const k in d)for(const f of ["p","s"])(d[k][f]||[]).forEach((ts,i)=>{if(ts)o[f][k+"_"+i]=ts});return o};
+const sy=makeSync({key:KEY,groups:["p","s"],ls:store,use,wait:ms=>new Promise(r=>setTimeout(r,ms)),onStatus,onData:m=>{done=toDone(m);render()}});
+let done=toDone(sy.first());
+const PC=k=>done[k]&&done[k].p?done[k].p.filter(Boolean).length:0;   // 읽은 칸 수
+const SC=k=>done[k]&&done[k].s?done[k].s.filter(Boolean).length:0;   // 발송한 칸 수
+const R=k=>PC(k)>=3, SND=k=>SC(k)>=3;
+const save=()=>sy.save(toMarks(done));
+const pad=n=>String(n).padStart(2,"0");
+const key=(m,d)=>`${YEAR}-${pad(m)}-${pad(d)}`;
+const DOW=["일","월","화","수","목","금","토"];
+const now=new Date();
+const todayKey=key(now.getMonth()+1,now.getDate());
+const isThisYear=now.getFullYear()===YEAR;
+const beforeStart=now<new Date(YEAR,0,1);
+let sel=isThisYear?{m:now.getMonth()+1,d:now.getDate()}:{m:1,d:1};
+let viewM=sel.m;
+
+/* 1월 1일부터 며칠째인지 (0부터) */
+const doy=(m,d)=>Math.round((new Date(YEAR,m-1,d)-new Date(YEAR,0,1))/864e5);
+/* 그날 읽을 칸들: 같은 책·이어지는 장은 하나로 합침 */
+function portions(m,d){
+  const out=[];
+  for(let k=0;k<PER;k++){
+    const g=doy(m,d)*PER+k, round=Math.floor(g/FLAT.length)+1;
+    for(const part of FLAT[g%FLAT.length].split(/,\s*/)){
+      const mm=part.match(/^(.*?)\s*(\d+)(?:~(\d+))?$/); if(!mm){out.push({round,book:part,a:0,b:0});continue}
+      const book=mm[1],a=+mm[2],b=+(mm[3]||mm[2]),last=out[out.length-1];
+      if(last&&last.round===round&&last.book===book&&last.b+1===a)last.b=b;else out.push({round,book,a,b});
+    }
+  }
+  return out;
+}
+const ptxt=p=>p.a?`${p.book} ${p.a}${p.b>p.a?"~"+p.b:""}`:p.book;
+function cells(m,d){const out=[];for(let k=0;k<PER;k++){const g=doy(m,d)*PER+k;out.push({k,round:Math.floor(g/FLAT.length)+1,text:FLAT[g%FLAT.length]})}return out}
+/* 칸 번호(0~1094) → "2독 창세기 5~9" */
+const cellName=g=>`${Math.floor(g/FLAT.length)+1}독 ${FLAT[g%FLAT.length]}`;
+const cellDate=g=>{const t=new Date(YEAR,0,1+Math.floor(g/PER));return `${t.getMonth()+1}월 ${t.getDate()}일`};
+/* 오늘까지 읽어야 할 칸 수와, 처음부터 빠짐없이 읽은 칸 수 */
+function pace(){
+  const TOTAL=365*PER;
+  const target=isThisYear?(doy(now.getMonth()+1,now.getDate())+1)*PER:(beforeStart?0:TOTAL);
+  let mine=0;
+  for(;mine<TOTAL;mine++){const i=Math.floor(mine/PER),t=new Date(YEAR,0,1+i),k=key(t.getMonth()+1,t.getDate());
+    if(!(done[k]&&done[k].p&&done[k].p[mine%PER]))break;}
+  return {target,mine,TOTAL};
+}
+/* 체크 시각 → "12월 21일 (월) 오전 7:32" */
+function fmt(ts){if(!ts||ts===1)return "";const t=new Date(ts);return `${t.getMonth()+1}/${t.getDate()}(${DOW[t.getDay()]}) ${t.getHours()<12?"오전":"오후"} ${(t.getHours()%12)||12}:${pad(t.getMinutes())}`}
+const pch=ps=>ps.reduce((n,p)=>n+(p.a?p.b-p.a+1:0),0);
+/* 몇 독째까지 끝났는지: 그 독에 해당하는 날을 모두 읽었으면 완료 */
+function roundProgress(){
+  const res=[];
+  for(let r=1;r<=PER;r++){
+    let tot=0,got=0;
+    for(let i=0;i<365;i++){const t=new Date(YEAR,0,1+i),k=key(t.getMonth()+1,t.getDate());
+      const g0=i*PER,g1=g0+PER-1,lo=(r-1)*365,hi=r*365-1;
+      if(g1<lo||g0>hi)continue;tot++;if(R(k))got++;}
+    res.push({r,tot,got});
+  }
+  return res;
+}
+/* "창세기 1~4" → 장 수 계산 */
+function chapters(s){
+  return s.split(/,\s*/).reduce((a,part)=>{const m=part.match(/(\d+)(?:~(\d+))?\s*$/);return a+(m?(m[2]?+m[2]-+m[1]+1:1):0)},0);
+}
+function isPast(m,d){return isThisYear?key(m,d)<todayKey:!beforeStart}
+function stats(){
+  let total=0,cnt=0,sent=0,missed=0,unsent=0;
+  PLAN.forEach((days,mi)=>days.forEach((_,di)=>{total++;const k=key(mi+1,di+1),past=isPast(mi+1,di+1);
+    if(R(k))cnt++;else if(past)missed++;
+    if(SND(k))sent++;else if(past)unsent++;}));
+  // 연속 읽은 날: 오늘(또는 어제)부터 거꾸로
+  let streak=0;
+  if(isThisYear){let t=new Date(now);if(!R(todayKey))t.setDate(t.getDate()-1);
+    while(t.getFullYear()===YEAR&&R(key(t.getMonth()+1,t.getDate()))){streak++;t.setDate(t.getDate()-1)}}
+  return {total,cnt,sent,missed,unsent,streak};
+}
+function render(){
+  const st=stats();
+  document.getElementById("progTxt").textContent=`${st.cnt} / ${st.total}일 · ${Math.round(100*st.cnt/st.total)}%`;
+  document.getElementById("progBar").style.width=(100*st.cnt/st.total)+"%";
+  // 오늘 기준 목표
+  const pc=pace();
+  let paceH;
+  if(pc.target===0)paceH=`<b>2027년 1월 1일 시작</b> (아직 시작 전) · 첫날 읽을 곳: <b>${FLAT.slice(0,PER).join(" / ")}</b>`;
+  else{
+    const goal=`오늘(${cellDate(pc.target-1)})까지 <b>${cellName(pc.target-1)}</b>까지 읽어야 합니다`;
+    const me=pc.mine?`지금 <b>${cellName(pc.mine-1)}</b>까지 빠짐없이 읽음`:`아직 읽은 칸이 없음`;
+    const diff=pc.mine-pc.target;
+    paceH=`${goal}<br>${me} · ${diff>=0?`<span class="ok">✔ ${diff?diff+"칸 앞서 있어요":"딱 맞춰 가고 있어요"}</span>`:`<span class="late">${-diff}칸(약 ${Math.ceil(-diff/PER)}일치) 밀렸어요</span>`}`;
+  }
+  document.getElementById("pace").innerHTML=`<span class="pi">🎯</span><div>${paceH}</div>`;
+  drawDays();
+  // 선택한 날
+  const ps=portions(sel.m,sel.d), k=key(sel.m,sel.d), dt=new Date(YEAR,sel.m-1,sel.d);
+  const isToday=k===todayKey&&isThisYear;
+  document.getElementById("today").innerHTML=`
+    <div class="date">${isToday?"오늘 · ":""}${sel.m}월 ${sel.d}일 (${DOW[dt.getDay()]})
+      <div class="nav"><button id="prev">◀</button><button id="tod">오늘</button><button id="next">▶</button></div></div>
+    <div class="chap" style="margin-top:10px">오늘 ${pch(ps)}장 · 읽음 ${PC(k)}/3 · 발송 ${SC(k)}/3</div>
+    <div class="cells">${cells(sel.m,sel.d).map(c=>{const on=done[k]&&done[k].p&&done[k].p[c.k];const sn=done[k]&&done[k].s&&done[k].s[c.k];return `<div class="row"><button class="cell ${on?"on":""}" data-k="${c.k}"><span class="box">${on?"✔":""}</span><span class="tag">${c.round}독</span><span class="ct">${c.text}</span><span class="meta"><small>${chapters(c.text)}장</small>${on?`<small class="tm">📖 ${fmt(on)}</small>`:""}</span></button><button class="sendc ${sn?"on":""}" data-k="${c.k}" title="기도제목 발송">${sn?"✔":"📨"}<small>${sn?"발송함":"발송"}</small>${sn?`<small class="tm">${fmt(sn)}</small>`:""}</button></div>`}).join("")}</div>
+    <div class="rounds">${roundProgress().map(x=>`<div class="rp"><span>${x.r}독</span><i><s style="width:${100*x.got/x.tot}%"></s></i><small>${x.got===x.tot?"✔ 완료":Math.round(100*x.got/x.tot)+"%"}</small></div>`).join("")}</div>
+    <div class="btns">
+      <button class="bigbtn ${R(k)?"done":""}" id="tog">${R(k)?"✔ 세 칸 다 읽음":"📖 세 칸 한꺼번에 체크"}</button>
+      <button class="bigbtn send ${SND(k)?"done":""}" id="snd">${SND(k)?"✔ 세 칸 다 발송함":"📨 세 칸 발송 한꺼번에 체크"}</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${st.cnt}일</b><small>세 칸 다 읽은 날</small></div>
+      <div class="stat"><b>${st.sent}일</b><small>발송한 날</small></div>
+      <div class="stat"><b>${st.streak}일</b><small>연속으로 읽음</small></div>
+      <div class="stat ${st.missed?"warn":""}"><b>${st.missed}일</b><small>밀린 읽기</small></div>
+      <div class="stat ${st.unsent?"warn":""}"><b>${st.unsent}일</b><small>밀린 발송</small></div>
+    </div>
+    ${beforeStart?`<div class="note">2027년 1월 1일부터 시작합니다. 미리 표시해 두셔도 됩니다.</div>`:""}
+    ${st.missed||st.unsent?`<div class="note">달력에서 분홍색은 안 읽은 날, 노란색은 읽었지만 발송을 안 한 날입니다.</div>`:""}`;
+  document.getElementById("prev").onclick=()=>move(-1);
+  document.getElementById("next").onclick=()=>move(1);
+  document.getElementById("tod").onclick=()=>{sel=isThisYear?{m:now.getMonth()+1,d:now.getDate()}:{m:1,d:1};viewM=sel.m;render()};
+  const all=f=>()=>{const k=key(sel.m,sel.d),full=f=="p"?R(k):SND(k);setArr(sel.m,sel.d,f,full?[0,0,0]:[1,1,1].map(()=>Date.now()))};
+  const one=f=>el=>el.onclick=()=>{const k=key(sel.m,sel.d),a=(done[k]&&done[k][f])?done[k][f].slice():[0,0,0];const i=+el.dataset.k;a[i]=a[i]?0:Date.now();setArr(sel.m,sel.d,f,a)};
+  document.getElementById("tog").onclick=all("p");
+  document.getElementById("snd").onclick=all("s");
+  document.querySelectorAll(".cell").forEach(one("p"));
+  document.querySelectorAll(".sendc").forEach(one("s"));
+  // 달력
+  const first=new Date(YEAR,viewM-1,1).getDay(), n=PLAN[viewM-1].length;
+  let gridH=DOW.map(d=>`<div class="dow">${d}</div>`).join("")+"<div></div>".repeat(first);
+  for(let d=1;d<=n;d++){
+    const kk=key(viewM,d);
+    const st2=R(kk)&&SND(kk)?"done":R(kk)?(isPast(viewM,d)?"half":"halfnow"):PC(kk)?"part":(isPast(viewM,d)?"missed":"");
+    const cls=["day",st2,kk===todayKey&&isThisYear?"today":"",sel.m===viewM&&sel.d===d?"sel":""].join(" ");
+    gridH+=`<div class="${cls}" data-d="${d}" title="${cells(viewM,d).map(c=>c.text).join(" / ")}"><span class="n">${d}</span><span class="ck">${R(kk)?"📖":PC(kk)?PC(kk)+"/3":""}${SND(kk)?"📨":SC(kk)?"✉"+SC(kk):""}</span></div>`;
+  }
+  const mDone=m=>PLAN[m-1].filter((_,i)=>R(key(m,i+1))).length;
+  document.getElementById("cal").innerHTML=`
+    <div class="head"><button id="pm">◀</button><h2>${YEAR}년 ${viewM}월 <small style="color:var(--sub);font-weight:400">${mDone(viewM)}/${n}</small></h2><button id="nm">▶</button></div>
+    <div class="grid">${gridH}</div>
+    <div class="legend"><span style="--c:#e6f2ef">읽음+발송</span><span style="--c:#fdf3d4">발송 남음</span><span style="--c:#eef2f7">일부 읽음</span><span style="--c:#fbe9e7">안 읽음</span><span style="--c:var(--gold)">오늘</span></div>
+    <div class="logbox"><h3>📝 체크 기록 <small>(최근 30개)</small></h3>${logHTML()}</div>
+    <div class="months">${PLAN.map((p,i)=>`<button class="${viewM===i+1?"on":""}" data-m="${i+1}">${i+1}월<i><s style="width:${100*mDone(i+1)/p.length}%"></s></i></button>`).join("")}</div>`;
+  document.getElementById("pm").onclick=()=>{viewM=Math.max(1,viewM-1);render()};
+  document.getElementById("nm").onclick=()=>{viewM=Math.min(12,viewM+1);render()};
+  document.querySelectorAll(".day[data-d]").forEach(el=>el.onclick=()=>{sel={m:viewM,d:+el.dataset.d};render()});
+  document.querySelectorAll(".months button").forEach(el=>el.onclick=()=>{viewM=+el.dataset.m;render()});
+}
+function move(step){
+  const t=new Date(YEAR,sel.m-1,sel.d+step);
+  if(t.getFullYear()!==YEAR)return;
+  sel={m:t.getMonth()+1,d:t.getDate()};viewM=sel.m;render();
+}
+/* f: "p"=읽음, "s"=발송 / a: 세 칸 [시각 또는 0] */
+/* 모든 체크를 시간순으로 */
+function logHTML(){
+  const ev=[];
+  for(const k in done){const [,mm,dd]=k.split("-").map(Number);
+    for(const f of ["p","s"])(done[k][f]||[]).forEach((ts,i)=>{if(ts)ev.push({ts,f,txt:cells(mm,dd)[i]})});}
+  if(!ev.length)return `<div class="note" style="margin:0">아직 기록이 없습니다. 체크하면 날짜와 시간이 여기에 남습니다.</div>`;
+  ev.sort((a,b)=>b.ts-a.ts);
+  return `<ul class="log">${ev.slice(0,30).map(e=>`<li><span class="lt">${fmt(e.ts)||"시각 없음"}</span><span class="${e.f=="p"?"lr":"ls"}">${e.f=="p"?"📖 읽음":"📨 발송"}</span><span>${e.txt.round}독 ${e.txt.text}</span></li>`).join("")}</ul>`;
+}
+/* 날마다 읽은 기록: 체크한 날짜로 묶고, 이어지는 본문은 "어디부터 ~ 어디까지"로 합쳐요 */
+function dayLog(){
+  const by={};
+  for(const k in done){const [,mm,dd]=k.split("-").map(Number),g0=doy(mm,dd)*PER;
+    (done[k].p||[]).forEach((ts,i)=>{if(!ts)return;const t=ts===1?null:new Date(ts),id=t?`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`:"0";((by[id]=by[id]||{t,gs:[]}).gs).push(g0+i)})}
+  return Object.entries(by).sort((a,b)=>a[0]<b[0]?1:-1).map(([id,{t,gs}])=>{
+    gs.sort((a,b)=>a-b);const runs=[];
+    for(const g of gs){const l=runs[runs.length-1],r=Math.floor(g/FLAT.length)+1,n=chapters(FLAT[g%FLAT.length]);
+      if(l&&l.b+1===g&&l.r===r){l.b=g;l.n+=n}else runs.push({a:g,b:g,r,n})}
+    return{id,t,n:runs.reduce((s,x)=>s+x.n,0),runs:runs.map(x=>({r:x.r,n:x.n,s:span(FLAT[x.a%FLAT.length],FLAT[x.b%FLAT.length])}))}});
+}
+function span(a,b){
+  const f=/^(.*?)\s*(\d+)(?:~(\d+))?$/,x=a.match(f),y=b.match(f),e=y[3]||y[2],u=n=>n==="시편"?"편":"장";
+  if(x[1]===y[1])return x[2]===e?`${x[1]} ${e}${u(x[1])}`:`${x[1]} ${x[2]}~${e}${u(x[1])}`;
+  return `${x[1]} ${x[2]}${u(x[1])} ~ ${y[1]} ${e}${u(y[1])}`;
+}
+function drawDays(){
+  const L=dayLog(),tot=L.reduce((s,x)=>s+x.n,0),dn=L.filter(x=>x.t).length;
+  document.getElementById("dlog").innerHTML=`<h2>📊 날마다 읽은 기록</h2>`+(L.length?`<p class="sum">지금까지 <b>${dn}일</b> 동안 <b>${tot}장</b> · 읽은 날 하루 평균 <b>${dn?Math.round(tot/dn*10)/10:0}장</b><br>「읽음」을 체크한 날짜로 셉니다.</p><ol>${L.map(x=>`<li><span class="dd">${x.t?`${x.t.getMonth()+1}월 ${x.t.getDate()}일 (${DOW[x.t.getDay()]})`:"날짜 없음"}</span><span class="dc">${x.n}장</span><span class="dr">${x.runs.map(r=>`<div>${r.s} <small>${r.r}독 · ${r.n}장</small></div>`).join("")}</span></li>`).join("")}</ol>`:`<p class="sum">「읽음」을 체크하면 그날 몇 장을, 어디부터 어디까지 읽었는지 여기에 쌓여요.</p>`);
+}
+function setArr(m,d,f,a){
+  const k=key(m,d),wasR=R(k),wasS=SND(k);done[k]=done[k]||{};done[k][f]=a;
+  if(!a.some(Boolean))delete done[k][f];
+  if(!done[k].p&&!done[k].s)delete done[k];
+  if(f=="p"&&!wasR&&R(k))cheer(Object.keys(done).filter(R).length===365?"🎉 3독 완료!":"📖 오늘 세 칸 다 읽었어요!");
+  if(f=="s"&&!wasS&&SND(k))cheer("📨 오늘 발송 다 했어요!");
+  save();render();
+}
+function cheer(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1500)}
+document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea,dialog"))return;if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1);});
+render();
+if(ME)sy.start();
+addEventListener("online",()=>{if(ME){sy.retry();nBegin()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ME){sy.retry();nBegin();refresh()}});
+/* ── 설교감: 기록 하나가 구글 시트 「설교감」의 한 줄이에요. ed=마지막으로 고친 때. 지운 것은 del로 남겨요. */
+const TOPICS=["믿음","기도","말씀","예배","십자가","부활","구원","은혜","회개","용서","사랑","순종","겸손","섬김","감사","소망","고난","성령","하나님 나라","교회","전도","가정","다음세대","정의","성탄"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const lg=(k,d)=>{try{return JSON.parse(store.getItem(k))??d}catch(e){return d}},lp=(k,v)=>{try{store.setItem(k,JSON.stringify(v))}catch(e){}};
+const NK="sermon-notes";
+let nbase=null,ncopy=lg(NK+"-copy",{}),npend=lg(NK+"-pend",{}),ndb=null,npath="",noff=null,nbusy=false,nstart=false,nt=0,topic="전체",delAsk="",nmsg="",nsend=new Set(),editId="",autoDone=false;
+const notes=()=>({...(nbase||ncopy),...npend});
+const seeds=()=>Object.entries(notes()).filter(([,n])=>n&&!n.del).sort((a,b)=>b[1].at-a[1].at);
+const nkeep=()=>{lp(NK+"-pend",npend);lp(NK+"-copy",notes())};
+const nst=s=>{ST.n=s;paint()};
+const nput=(id,n)=>{npend[id]=n;nkeep();drawSeeds();return nflush()};
+async function nflush(){
+  if(!ndb||!nbase){if(Object.keys(npend).length)nst("off");return}
+  if(nbusy)return;
+  nbusy=true;let bad=0;
+  for(let id;(id=Object.keys(npend)[0])&&!bad;){
+    let v=npend[id];const b=nbase[id];
+    if(b&&b.ed>v.ed){delete npend[id];continue}                         // 다른 기기에서 더 나중에 고친 것이 이겨요
+    if(b&&b.nid&&v.nid===undefined)v=npend[id]={...v,nid:b.nid,nv:b.nv};
+    nst("saving");
+    try{await ndb.doc(npath+"/"+id).set(v);nbase[id]=v;if(npend[id]===v)delete npend[id]}catch(e){bad=1}
+  }
+  nbusy=false;nkeep();nst(bad?"off":"on");clearTimeout(nt);
+  if(bad)nt=setTimeout(nflush,8000);
+}
+async function nBegin(){
+  if(nstart||ndb)return ndb&&nflush();
+  nstart=true;
+  const slow=setTimeout(()=>nst("off"),10000);
+  const fail=()=>{clearTimeout(slow);if(noff){noff();noff=null}ndb=null;nstart=false;nst("off");clearTimeout(nt);nt=setTimeout(nBegin,15000)};
+  try{
+    const[db,user]=await Promise.all([use("db"),use("user")]),id=db&&user?await user.id():null;
+    if(!id)return fail();
+    npath="data/users/"+id+"/lists/sermon";
+    noff=db.collection(npath).onSnapshot(s=>{
+      const md=s.metadata||{};if(md.fromCache||md.hasPendingWrites)return;
+      clearTimeout(slow);ndb=db;
+      nbase=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));nkeep();drawSeeds();
+      if(Object.keys(npend).length)nflush();else if(!nbusy)nst("on");
+      
+    },fail);
+    nstart=false;
+  }catch(e){fail()}
+}
+const sendN=()=>{};
+/* 화면 */
+const nTopics=n=>n.t.concat(n.x||[]);
+function drawSeeds(){
+  const all=seeds(),cnt={};all.forEach(([,n])=>nTopics(n).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  if(topic!=="전체"&&!cnt[topic])topic="전체";
+  const list=all.filter(([,n])=>topic==="전체"||nTopics(n).includes(topic));
+  $("seeds").innerHTML=`<div class="sh"><h2>✍️ 설교감 모음 <small style="color:var(--sub);font-weight:400">${all.length}개</small></h2></div>
+  ${all.length?`<div class="tps">${[["전체",all.length],...Object.entries(cnt).sort((a,b)=>b[1]-a[1])].map(([t,c])=>`<button data-tp="${esc(t)}" aria-pressed="${t===topic}">${esc(t)} ${c}</button>`).join("")}</div>`:`<div class="note" style="margin:0">성경을 읽다가 설교하고 싶은 말씀을 만나면 「✍️ 설교감」을 누르세요. 여기에 주제별로 모입니다. 같이 쓰는 다른 분에게는 보이지 않아요.</div>`}
+  <div>${list.map(([id,n])=>`<article class="seed" data-id="${esc(id)}"><div class="sp">${esc(n.r||"본문 없음")}</div>${nTopics(n).map(t=>`<span class="st">${esc(t)}</span>`).join("")}${n.n?`<p>${esc(n.n)}</p>`:""}
+  <div class="sf" style="margin-top:8px"><i>${fmt(n.at)}</i>${delAsk===id?`<b>정말 지울까요?</b><button data-a="no">아니요</button><button data-a="yes" style="color:var(--red)">지우기</button>`:`<button data-a="use" class="${n.u?"used":""}" aria-pressed="${!!n.u}">${n.u?"✔ 설교함":"설교했어요"}</button><button data-a="edit">고치기</button><button data-a="del">지우기</button>`}</div></article>`).join("")}</div>`;
+}
+$("seeds").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tp){topic=b.dataset.tp;return drawSeeds()}
+  const id=b.closest(".seed").dataset.id,n=notes()[id],a=b.dataset.a;
+  if(a==="edit")return openSeed(id);
+  if(a==="del"){delAsk=id;return drawSeeds()}
+  delAsk="";
+  if(a==="yes")return nput(id,{...n,del:1,ed:Date.now()});
+  if(a==="use"){nput(id,{...n,u:n.u?0:Date.now(),ed:Date.now()});return sendN(id)}
+  drawSeeds();
+};
+/* 적는 창: 쓰다 닫아도 남아 있어요 */
+let form={r:"",t:[],x:"",n:""};
+const drawTp=()=>$("s_tp").innerHTML=TOPICS.map(t=>`<button type="button" data-t="${t}" aria-pressed="${form.t.includes(t)}">${t}</button>`).join("");
+const draft=()=>{form.r=$("s_r").value;form.x=$("s_x").value;form.n=$("s_n").value;if(!editId)lp(NK+"-draft",form)};
+function openSeed(id){
+  editId=id||"";const n=id&&notes()[id];
+  form=n?{r:n.r,t:[...n.t],x:(n.x||[]).join(", "),n:n.n}:{r:"",t:[],x:"",n:"",...lg(NK+"-draft",{})};
+  $("sdh").textContent=id?"✍️ 설교감 고치기":"✍️ 설교감 적기";
+  $("s_r").value=form.r;$("s_x").value=form.x;$("s_n").value=form.n;$("s_e").hidden=true;drawTp();
+  $("s_bk").innerHTML=[...new Set(portions(sel.m,sel.d).map(p=>p.book))].map(b=>`<button type="button" data-b="${esc(b)}">${esc(b)}</button>`).join("");
+  $("sd").showModal();
+}
+$("fab").onclick=()=>openSeed();
+$("s_c").onclick=()=>$("sd").close();
+$("sform").onsubmit=e=>e.preventDefault();
+$("sform").oninput=draft;
+$("s_bk").onclick=e=>{const b=e.target.dataset.b;if(!b)return;$("s_r").value=b+" ";draft();$("s_r").focus()};
+$("s_tp").onclick=e=>{const t=e.target.dataset.t;if(!t)return;form.t=form.t.includes(t)?form.t.filter(x=>x!==t):[...form.t,t];e.target.setAttribute("aria-pressed",form.t.includes(t));draft()};
+$("s_go").onclick=()=>{
+  draft();const r=form.r.trim(),txt=form.n.trim(),xs=[...new Set(form.x.split(/[,，]/).map(s=>s.trim()).filter(Boolean))];
+  if(!r&&!txt){$("s_e").hidden=false;return $("s_r").focus()}
+  const now=Date.now(),old=editId&&notes()[editId],id=editId||"s"+now.toString(36)+Math.random().toString(36).slice(2,7);
+  const t=TOPICS.filter(k=>form.t.includes(k)||xs.includes(k));
+  nput(id,{at:now,u:0,...old,r,t,x:xs.filter(k=>!TOPICS.includes(k)),n:txt,ed:now});
+  if(!editId){lp(NK+"-draft",{});topic="전체"}
+  $("sd").close();cheer("✍️ 설교감을 담았어요");sendN(id);
+};
+drawSeeds();if(ME)nBegin();
+/* 들어가기 */
+const LE={name:"이름은 한글이나 영어로 두 글자 이상 적어 주세요.",pw:"비밀번호는 네 글자 이상으로 정해 주세요.",login:"비밀번호가 달라요.",none:"아직 없는 이름이에요. 처음이면 아래 「처음이에요」를 눌러 주세요.",dup:"이미 있는 이름이에요. 본인이면 들어가기를, 아니면 이름 뒤에 숫자를 붙여 주세요.",wait:"여러 번 틀렸어요. 15분 뒤에 다시 해 주세요.",full:"지금은 새로 만들 수 없어요."};
+let neu=false;
+const drawL=()=>{$("lp").textContent=neu?"이름과 비밀번호만 정하면 바로 시작해요.":"이름과 비밀번호를 넣어 주세요.";$("lb").textContent=neu?"만들고 시작하기":"들어가기";$("lt").textContent=neu?"이미 만들었어요":"처음이에요";$("lwl").textContent=neu?"비밀번호 (네 글자 이상, 잊지 않게 적어 두세요)":"비밀번호";$("lw").type=neu?"text":"password";$("lw").autocomplete=neu?"new-password":"current-password";$("le").textContent=""};
+$("lt").onclick=()=>{neu=!neu;drawL();$("ln").focus()};
+$("lf").onsubmit=async e=>{e.preventDefault();if($("lb").disabled)return;$("lb").disabled=true;$("le").textContent="잠시만 기다려 주세요…";
+  try{const o=await call({a:neu?"join":"enter",name:$("ln").value,pw:$("lw").value});localStorage.setItem("bible-me",JSON.stringify({id:o.id,tk:o.tk,name:o.name}));location.reload()}
+  catch(x){$("le").textContent=LE[x.message]||"연결이 안 됐어요. 다시 해 주세요.";$("lb").disabled=false}};
+$("lgn").hidden=!!ME;drawL();if(ME)$("mn").textContent=ME.name;else setTimeout(()=>$("ln").focus());
+$("by").onclick=async()=>{$("by").disabled=true;try{await call({a:"bye"})}catch(e){}leave()};
+$("lk").onclick=async()=>{const url=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:"2027 성경읽기 · 3독",url});else{await navigator.clipboard.writeText(url);cheer("링크를 복사했어요")}}catch(e){}};
+</script>
+</body>
+</html>
