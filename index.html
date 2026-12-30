@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>성경읽기 2027</title>
 <meta name="robots" content="noindex"><meta property="og:title" content="2027 성경읽기 · 3독"><meta property="og:description" content="날마다 어디까지 읽었는지 쌓여요.">
+<link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="성경읽기">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
 <style>
 :root{--bg:#f7f4ee;--ink:#262320;--sub:#7d766b;--navy:#1f3a5f;--gold:#d8ab55;--green:#2f7d6d;--red:#c8413b;--line:#e6dfd2}
@@ -154,11 +155,16 @@ header{padding:12px 16px}header .prog{margin-left:0;flex-wrap:wrap}
 .lgn{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}.lgn[hidden]{display:none}
 .lgn form{background:#fff;border:1px solid var(--line);border-top:8px solid var(--navy);border-radius:22px;padding:30px 28px;width:min(440px,100%)}
 .lgn h1{margin:0;font-size:28px;color:var(--navy)}.lgn p{margin:8px 0 0;color:var(--sub);line-height:1.6}
+.lgn .er{color:var(--red);font-weight:700;min-height:1.6em}.lgn input{width:100%;margin-top:18px;font:inherit;font-size:30px;font-weight:800;letter-spacing:.3em;text-align:center;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+.lgn .go{width:100%;margin-top:14px;padding:15px;font-size:19px;font-weight:800;background:var(--navy);color:#fff;border-color:var(--navy);border-radius:14px}
+#pr{background:rgba(20,30,50,.6)}#qr svg{display:block;width:220px;margin:12px auto 4px}#pn{font-size:40px;font-weight:800;letter-spacing:.2em;text-align:center;color:var(--navy);margin:4px 0}#pu{font-size:13px;word-break:break-all;text-align:center}
+#lk{padding:5px 12px;font-size:14px}
 </style>
 </head>
 <body>
-<div class="lgn" id="lgn" hidden><form><h1>📖 2027 성경읽기</h1><p>혼자 쓰는 성경읽기예요. Dock의 「성경읽기」로 열어 주세요.</p></form></div>
-<div class="syncbar" id="sv" data-s="load" role="status"><span id="svt">기록을 불러오는 중이에요…</span></div>
+<div class="lgn" id="lgn" hidden><form><h1>📖 2027 성경읽기</h1><p>이미 열리는 기기에서 「다른 기기 연결」을 누르고, 나온 숫자 여섯 자리를 넣어 주세요. 처음 한 번만 넣으면 돼요.</p><input id="cn" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="숫자 여섯 자리"><p class="er" id="ce" role="status"></p><button class="go" id="cb">연결하기</button></form></div>
+<div class="lgn" id="pr" hidden><form><h1>다른 기기 연결</h1><p><b>아이폰</b> · 카메라로 이 그림을 비추고, 뜨는 주소를 누르세요.</p><div id="qr"></div><p><b>윈도우</b> · 성경읽기 주소를 열고 이 숫자를 넣으세요.</p><p id="pn" role="status"></p><p id="pu"></p><button type="button" class="go" id="px">닫기</button></form></div>
+<div class="syncbar" id="sv" data-s="load" role="status"><span id="svt">기록을 불러오는 중이에요…</span><button id="lk">다른 기기 연결</button></div>
 <header>
   <h1>📖 2027 성경읽기 · 3독</h1>
   <div class="prog"><span id="progTxt"></span><div class="pbar"><i id="progBar"></i></div></div>
@@ -567,7 +573,24 @@ $("s_go").onclick=()=>{
   $("sd").close();cheer("✍️ 설교감을 담았어요");sendN(id);
 };
 drawSeeds();if(ME)nBegin();
-$("lgn").hidden=!!ME;addEventListener("hashchange",()=>location.reload());
+$("lgn").hidden=!!ME;
+/* 다른 기기 연결. 아이폰 홈 화면 앱은 저장 칸이 따로라서 주소에 열쇠를 남겨 둔다 */
+const CE={code:"숫자가 달라요. 다시 확인해 주세요.",old:"숫자를 쓸 수 있는 10분이 지났어요. 새 숫자를 받아 주세요.",wait:"여러 번 틀렸어요. 새 숫자를 받아 주세요."};
+const pairIn=async n=>{$("cb").disabled=true;$("ce").textContent="연결하는 중이에요…";try{const o=await call({a:"open",n});localStorage.setItem("bible-key",o.k);history.replaceState(null,"","#k="+o.k);location.reload()}catch(x){$("ce").textContent=CE[x.message]||"연결이 안 됐어요. 다시 눌러 주세요.";$("cb").disabled=false}};
+$("lgn").onsubmit=e=>{e.preventDefault();pairIn($("cn").value.replace(/\D/g,""))};
+{const c=location.hash.match(/^#c=(\d{6})$/);if(!ME&&c){$("cn").value=c[1];pairIn(c[1])}else if(ME&&/iPhone|iPad|iPod/.test(navigator.userAgent))history.replaceState(null,"","#k="+ME.tk)}
+$("lk").onclick=async()=>{const u=location.origin+location.pathname;$("qr").innerHTML="";$("pn").textContent="…";$("pu").textContent=u;$("pr").hidden=false;try{const o=await call({a:"pair"});$("pn").textContent=o.n;$("qr").innerHTML=qr(u+"#c="+o.n)}catch(e){$("pn").textContent="다시 눌러 주세요"}};
+$("px").onclick=()=>$("pr").hidden=true;
+/* QR 그림: 4판(33칸)·L, 78바이트까지 */
+function qr(t){const N=33,D=[...new TextEncoder().encode(t)];if(D.length>78)throw Error("qr");let b="0100"+D.length.toString(2).padStart(8,"0")+D.map(x=>x.toString(2).padStart(8,"0")).join("")+"0000";b=b.slice(0,640);while(b.length%8)b+="0";const w=b.match(/.{8}/g).map(x=>parseInt(x,2));for(let i=0;w.length<80;i++)w.push(i%2?17:236);
+ const E=[],L=[];for(let i=0,x=1;i<255;i++){E[i]=x;L[x]=i;x<<=1;if(x>255)x^=285}const mul=(a,c)=>a&&c?E[(L[a]+L[c])%255]:0;let g=[1];for(let i=0;i<20;i++){const h=Array(g.length+1).fill(0);g.forEach((c,j)=>{h[j]^=c;h[j+1]^=mul(c,E[i])});g=h}
+ const R=[...w,...Array(20).fill(0)];for(let i=0;i<80;i++){const c=R[i];g.forEach((v,j)=>{R[i+j]^=mul(v,c)})}const bits=[...w,...R.slice(80)].map(x=>x.toString(2).padStart(8,"0")).join("");
+ const M=Array.from({length:N},()=>Array(N).fill(null)),sq=(cy,cx,r,f)=>{for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(M[cy+y]&&cx+x>=0&&cx+x<N)M[cy+y][cx+x]=f(Math.max(Math.abs(x),Math.abs(y)))};
+ [[3,3],[3,N-4],[N-4,3]].forEach(([y,x])=>sq(y,x,4,d=>+(d!==2&&d!==4)));sq(26,26,2,d=>+(d!==1));for(let i=8;i<N-8;i++)M[6][i]=M[i][6]=+(i%2===0);
+ let f=8<<10;for(let i=4;i>=0;i--)if(f>>(i+10)&1)f^=1335<<i;f=((8<<10)|f)^21522;for(let i=0;i<15;i++){const v=f>>i&1;if(i<6)M[i][8]=v;else if(i<8)M[i+1][8]=v;else M[N-15+i][8]=v;if(i<8)M[8][N-1-i]=v;else if(i<9)M[8][7]=v;else M[8][14-i]=v}M[N-8][8]=1;
+ let k=0,up=true;for(let x=N-1;x>0;x-=2){if(x===6)x--;for(let i=0;i<N;i++){const y=up?N-1-i:i;for(const c of[x,x-1])if(M[y][c]===null)M[y][c]=(+(bits[k++]||0))^+((y+c)%2===0)}up=!up}
+ let d="";M.forEach((r,y)=>r.forEach((v,x)=>{if(v)d+=`M${x+4} ${y+4}h1v1h-1z`}));return`<svg viewBox="0 0 41 41" role="img" aria-label="아이폰 카메라로 비출 그림" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h41v41H0z"/><path d="${d}"/></svg>`}
+addEventListener("hashchange",()=>location.reload());
 </script>
 </body>
 </html>
